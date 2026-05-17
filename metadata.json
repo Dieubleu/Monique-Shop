@@ -1,0 +1,8 @@
+{
+  "name": "Monique Shop",
+  "description": "Premium Bath & Body Works fragrances delivered island-wide in Jamaica. Authentic candles, body mists, and gift sets.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
