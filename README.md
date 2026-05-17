@@ -1,20 +1,29 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
-</div>
+# Monique Shop · Scenting Jamaica
 
-# Run and deploy your AI Studio app
+Authentic Bath & Body Works and More. Island-wide delivery in Jamaica.
 
-This contains everything you need to run your app locally.
+## Stack
 
-View your app in AI Studio: https://ai.studio/apps/4a4b9397-9c63-4649-aa78-c66afdecfbd6
+- **HTML5**: Semantic structure and ARIA accessibility.
+- **CSS3**: Custom styles with CSS variables, mobile-first design.
+- **JavaScript**: Vanilla JS for dynamic rendering, filtering, and animations.
+- **Security**: Hardened with strict Content Security Policy and HTTP security headers.
 
-## Run Locally
+## How to Run
 
-**Prerequisites:**  Node.js
+Simply open `index.html` in any modern web browser. No npm, no build step, no server required for local viewing.
 
+## Security Features
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+- Strict Content Security Policy (CSP).
+- Rate-limited category filtering (debounce).
+- Secure DOM manipulation (no innerHTML with dynamic data).
+- Mandatory HTTP security headers included in `<meta>` tags and deployment configs (`_headers`, `vercel.json`).
+
+## Structure
+
+- `index.html`: The main entry point.
+- `css/style.css`: All visual styles.
+- `js/app.js`: Product data and application logic.
+- `_headers`: Netlify-specific security header configuration.
+- `vercel.json`: Vercel-specific security header configuration.

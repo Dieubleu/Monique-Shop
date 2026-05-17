@@ -1,20 +1,4 @@
-export type Category = 'all' | 'candle' | 'mist' | 'soap' | 'handsanitizer' | 'car' | 'body' | 'lip';
-
-export interface Product {
-  id: string;
-  name: string;
-  brand: string;
-  description: string;
-  type: string;
-  category: Category;
-  price: number;
-  badge?: string;
-  badgeColor?: 'pink' | 'gold' | 'platinum';
-  gradient: string;
-}
-
-export const PRODUCTS: Product[] = [
-  // Existing B&BW Products with updated prices
+const PRODUCTS = [
   {
     id: '1',
     name: 'Mahogany Teakwood Intense',
@@ -158,7 +142,7 @@ export const PRODUCTS: Product[] = [
     description: '1 fl oz / 29 mL · Anti-bacterial hand gel',
     type: 'PocketBac',
     category: 'handsanitizer',
-    price: 500, // Estimated as not in list
+    price: 500,
     gradient: 'linear-gradient(135deg,#f5c0c8,#e89098)'
   },
   {
@@ -168,7 +152,7 @@ export const PRODUCTS: Product[] = [
     description: '1 fl oz / 29 mL · Anti-bacterial hand gel',
     type: 'PocketBac',
     category: 'handsanitizer',
-    price: 500, // Estimated as not in list
+    price: 500,
     gradient: 'linear-gradient(135deg,#c0d8f0,#90b8e8)'
   },
   {
@@ -178,7 +162,7 @@ export const PRODUCTS: Product[] = [
     description: '1 fl oz / 29 mL · Anti-bacterial hand gel',
     type: 'PocketBac',
     category: 'handsanitizer',
-    price: 500, // Estimated as not in list
+    price: 500,
     gradient: 'linear-gradient(135deg,#f5e0c0,#e8c090)'
   },
   {
@@ -201,7 +185,6 @@ export const PRODUCTS: Product[] = [
     price: 1000,
     gradient: 'linear-gradient(135deg,#1a1a2a,#2a2a3a)'
   },
-  // New Products from User List
   {
     id: '22',
     name: 'EOS Body Wash',
@@ -314,7 +297,7 @@ export const PRODUCTS: Product[] = [
   }
 ];
 
-export const GIFT_SETS = [
+const GIFT_SETS = [
   {
     name: 'Mahogany Duo',
     tag: 'For Him / Unisex',
@@ -329,9 +312,222 @@ export const GIFT_SETS = [
   }
 ];
 
-export const DELIVERY_AREAS = [
+const DELIVERY_AREAS = [
   'Portmore',
   'Spanish Town',
   'Bog Walk',
   'Linstead'
 ];
+
+document.addEventListener('DOMContentLoaded', () => {
+    // --- State ---
+    let activeCategory = 'all';
+    let lastFilterTime = 0;
+    const DEBOUNCE_MS = 300;
+
+    // --- Elements ---
+    const productGrid = document.getElementById('product-grid');
+    const giftGrid = document.getElementById('gift-grid');
+    const deliveryAreasContainer = document.getElementById('delivery-areas');
+    const categoryFilters = document.getElementById('category-filters');
+    const mobileMenuToggle = document.querySelector('.mobile-menu-toggle');
+    const navLinks = document.getElementById('nav-links');
+
+    // --- Rendering Functions ---
+    function renderProducts(category = 'all') {
+        const filtered = category === 'all'
+            ? PRODUCTS
+            : PRODUCTS.filter(p => p.category === category);
+
+        productGrid.textContent = '';
+
+        filtered.forEach(p => {
+            const card = document.createElement('div');
+            card.className = 'product-card reveal';
+
+            const imgDiv = document.createElement('div');
+            imgDiv.className = 'product-image';
+            imgDiv.style.background = p.gradient;
+
+            if (p.badge) {
+                const badge = document.createElement('span');
+                const badgeClass = p.badgeColor === 'gold' ? 'badge-gold' : 'badge-primary';
+                badge.className = 'badge ' + badgeClass;
+                badge.textContent = p.badge;
+                imgDiv.appendChild(badge);
+            }
+
+            const nameBg = document.createElement('span');
+            nameBg.className = 'product-name-bg';
+            nameBg.textContent = p.name;
+            imgDiv.appendChild(nameBg);
+
+            const price = document.createElement('div');
+            price.className = 'price-tag';
+            price.textContent = '$' + p.price.toLocaleString();
+            imgDiv.appendChild(price);
+
+            const info = document.createElement('div');
+            info.className = 'product-info';
+
+            const brand = document.createElement('div');
+            brand.className = 'brand';
+            brand.textContent = p.brand;
+            info.appendChild(brand);
+
+            const h3 = document.createElement('h3');
+            h3.textContent = p.name;
+            info.appendChild(h3);
+
+            const desc = document.createElement('p');
+            desc.textContent = p.description;
+            info.appendChild(desc);
+
+            const footer = document.createElement('div');
+            footer.className = 'product-footer';
+
+            const type = document.createElement('span');
+            type.className = 'type-tag';
+            type.textContent = p.type;
+            footer.appendChild(type);
+
+            const link = document.createElement('a');
+            link.href = '#contact';
+            link.className = 'enquire-link';
+            link.textContent = 'Enquire ';
+            const arrow = document.createElement('span');
+            arrow.textContent = '→';
+            link.appendChild(arrow);
+            footer.appendChild(link);
+
+            info.appendChild(footer);
+            card.appendChild(imgDiv);
+            card.appendChild(info);
+            productGrid.appendChild(card);
+        });
+
+        observeElements();
+    }
+
+    function renderGiftSets() {
+        giftGrid.textContent = '';
+        GIFT_SETS.forEach(set => {
+            const card = document.createElement('div');
+            card.className = 'gift-card reveal';
+
+            const imgDiv = document.createElement('div');
+            imgDiv.className = 'gift-image';
+            imgDiv.style.background = set.gradient;
+
+            const info = document.createElement('div');
+            info.className = 'gift-info';
+
+            const tag = document.createElement('span');
+            tag.className = 'gift-tag';
+            tag.textContent = set.tag;
+            info.appendChild(tag);
+
+            const h3 = document.createElement('h3');
+            h3.textContent = set.name;
+            info.appendChild(h3);
+
+            const p = document.createElement('p');
+            p.textContent = set.items;
+            info.appendChild(p);
+
+            const link = document.createElement('a');
+            link.href = '#contact';
+            link.className = 'gift-link';
+            link.textContent = 'Enquire about this set ';
+            const arrow = document.createElement('span');
+            arrow.textContent = '→';
+            link.appendChild(arrow);
+            info.appendChild(link);
+
+            card.appendChild(imgDiv);
+            card.appendChild(info);
+            giftGrid.appendChild(card);
+        });
+    }
+
+    function renderDeliveryAreas() {
+        deliveryAreasContainer.textContent = '';
+        DELIVERY_AREAS.forEach(area => {
+            const item = document.createElement('div');
+            item.className = 'area-item';
+
+            const dot = document.createElement('div');
+            dot.className = 'dot';
+            item.appendChild(dot);
+
+            const span = document.createElement('span');
+            span.textContent = area;
+            item.appendChild(span);
+
+            deliveryAreasContainer.appendChild(item);
+        });
+    }
+
+    // --- Interactions ---
+
+    // Category Filtering with Debounce
+    categoryFilters.addEventListener('click', (e) => {
+        const btn = e.target.closest('.filter-btn');
+        if (!btn) return;
+
+        const now = Date.now();
+        if (now - lastFilterTime < DEBOUNCE_MS) return;
+        lastFilterTime = now;
+
+        const category = btn.dataset.category;
+        if (category === activeCategory) return;
+
+        activeCategory = category;
+
+        // Update UI
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        renderProducts(category);
+    });
+
+    // Mobile Menu Toggle
+    mobileMenuToggle.addEventListener('click', () => {
+        const expanded = mobileMenuToggle.getAttribute('aria-expanded') === 'true';
+        mobileMenuToggle.setAttribute('aria-expanded', !expanded);
+        navLinks.classList.toggle('active');
+    });
+
+    // Close menu on link click
+    navLinks.addEventListener('click', (e) => {
+        if (e.target.tagName === 'A') {
+            mobileMenuToggle.setAttribute('aria-expanded', 'false');
+            navLinks.classList.remove('active');
+        }
+    });
+
+    // Intersection Observer for Scroll Reveal
+    function observeElements() {
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => {
+            observer.observe(el);
+        });
+    }
+
+    // --- Initial Render ---
+    renderProducts();
+    renderGiftSets();
+    renderDeliveryAreas();
+});

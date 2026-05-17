@@ -1,13 +1,257 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>My Google AI Studio App</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
-</html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monique Shop · Scenting Jamaica</title>
 
+    <!-- Security Headers -->
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta http-equiv="X-Frame-Options" content="DENY">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=(), payment=()">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' https://i.imgur.com data:; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none';">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <!-- Sticky Nav -->
+    <nav class="sticky-nav" role="navigation" aria-label="Main Navigation">
+        <div class="nav-container">
+            <div class="logo">
+                <a href="#">Monique <span class="italic-gold">Shop</span></a>
+            </div>
+
+            <ul class="nav-links" id="nav-links">
+                <li><a href="#products">Products</a></li>
+                <li><a href="#gift-sets">Gift Sets</a></li>
+                <li><a href="#delivery">Delivery</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+
+            <div class="nav-cta">
+                <a href="https://wa.me/18768447266" class="btn btn-primary" target="_blank">Order Now</a>
+            </div>
+
+            <button class="mobile-menu-toggle" aria-label="Toggle Menu" aria-expanded="false" aria-controls="nav-links">
+                <span class="hamburger"></span>
+            </button>
+        </div>
+    </nav>
+
+    <main id="main-content">
+        <!-- Hero Section -->
+        <section class="hero" id="home">
+            <div class="hero-content fade-in">
+                <span class="tagline">Scenting Jamaica</span>
+                <h1>Authentic Fragrances <br> For Your <span class="italic-gold">Lifestyle</span></h1>
+                <p>Sourced directly from official stores in the US. The real deal, delivered island-wide across Jamaica.</p>
+                <div class="hero-btns">
+                    <a href="#products" class="btn btn-primary">Browse Collection</a>
+                    <a href="https://wa.me/18768447266" class="btn btn-outline" target="_blank">WhatsApp Us</a>
+                </div>
+            </div>
+            <div class="hero-grid fade-in">
+                <div class="grid-item large">
+                    <img src="https://i.imgur.com/7SAH8nj.jpeg" alt="Signature Mists" loading="lazy">
+                    <div class="overlay"><span>Signature Mists</span></div>
+                </div>
+                <div class="grid-item small candle-bg">
+                    <span>Candles</span>
+                </div>
+                <div class="grid-item small body-bg">
+                    <span>Body Care</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Trust Bar -->
+        <div class="trust-bar">
+            <div class="trust-item">
+                <span class="icon">✓</span>
+                100% AUTHENTIC
+            </div>
+            <div class="trust-item">
+                <span class="icon">🚚</span>
+                ISLAND-WIDE DELIVERY
+            </div>
+            <div class="trust-item gold">
+                <span class="icon">✨</span>
+                SECURE PACKAGING
+            </div>
+            <div class="trust-item">
+                <span class="icon">📱</span>
+                WHATSAPP ORDERS
+            </div>
+        </div>
+
+        <!-- Products Section -->
+        <section id="products" class="section reveal">
+            <div class="section-header">
+                <span class="label">The Collection</span>
+                <h2>Shop by <span class="italic">Category</span></h2>
+                <p>Sourced directly from official stores. The real deal, every time.</p>
+            </div>
+
+            <div class="category-filters" id="category-filters">
+                <button class="filter-btn active" data-category="all">All</button>
+                <button class="filter-btn" data-category="candle">Candles</button>
+                <button class="filter-btn" data-category="mist">Mists</button>
+                <button class="filter-btn" data-category="soap">Soaps</button>
+                <button class="filter-btn" data-category="handsanitizer">Sanitizers</button>
+                <button class="filter-btn" data-category="car">Car Fragrance</button>
+                <button class="filter-btn" data-category="body">Body Care</button>
+                <button class="filter-btn" data-category="lip">Lip Care</button>
+            </div>
+
+            <div class="product-grid" id="product-grid">
+                <!-- Products dynamically inserted here -->
+            </div>
+        </section>
+
+        <!-- Gift Sets Section -->
+        <section id="gift-sets" class="section bg-ceramic reveal">
+            <div class="section-header">
+                <span class="label-gold">Bundle & Save</span>
+                <h2>Curated <span class="italic">Gift Sets</span></h2>
+                <p>Perfect combinations for gifting or treating yourself.</p>
+            </div>
+
+            <div class="gift-grid" id="gift-grid">
+                <!-- Gift sets dynamically inserted here -->
+            </div>
+        </section>
+
+        <!-- Delivery Section -->
+        <section id="delivery" class="section reveal">
+            <div class="delivery-card">
+                <div class="delivery-info">
+                    <span class="label-gold">Where We Deliver</span>
+                    <h2>Island-wide <span class="italic-gold">Service</span></h2>
+                    <p>We take pride in bringing your favorite fragrances directly to you. Our main delivery areas include:</p>
+                    <div class="delivery-areas" id="delivery-areas">
+                        <!-- Delivery areas dynamically inserted here -->
+                    </div>
+                    <p class="delivery-note">* Other areas available upon specialized request.</p>
+                </div>
+                <div class="delivery-badge-container">
+                    <div class="delivery-badge">
+                        <div class="badge-icon">🚚</div>
+                        <h3>Fast & Resilient</h3>
+                        <p>We ensure your products are handled with the utmost care and delivered in perfect condition. Every package is sealed and tracked for your peace of mind.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Why Choose Us Section -->
+        <section id="why-us" class="section reveal">
+            <div class="why-container">
+                <div class="why-text">
+                    <span class="label-gold">The Experience</span>
+                    <h2>Shopping with <br> <span class="italic-primary">Monique</span></h2>
+                    <p>We bring the world's favorite fragrances closer to you without the hassle of international shipping. Authentic, local, and reliable.</p>
+
+                    <div class="features">
+                        <div class="feature-item">
+                            <div class="feature-icon">🛡️</div>
+                            <div class="feature-content">
+                                <h4>Genuine Guarantee</h4>
+                                <p>No fakes. Sourced directly from B&BW US.</p>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">📱</div>
+                            <div class="feature-content">
+                                <h4>Modern Ordering</h4>
+                                <p>Place orders easily via WhatsApp or Instagram.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="why-stats">
+                    <div class="stat-item">
+                        <div class="stat-header">
+                            <span>Authenticity</span>
+                            <span>100%</span>
+                        </div>
+                        <div class="progress-bar"><div class="progress bg-primary" style="width: 100%;"></div></div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-header">
+                            <span>Customer Satisfaction</span>
+                            <span>98%</span>
+                        </div>
+                        <div class="progress-bar"><div class="progress bg-gold" style="width: 98%;"></div></div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-header">
+                            <span>Reliable Delivery</span>
+                            <span>100%</span>
+                        </div>
+                        <div class="progress-bar"><div class="progress bg-dark" style="width: 100%;"></div></div>
+                    </div>
+                    <div class="tagline-footer">Scenting Jamaica...</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="section text-center reveal">
+            <span class="label-primary">Get In Touch</span>
+            <h2>Ready to <span class="italic">Order?</span></h2>
+            <p class="contact-subtext">Reach out via WhatsApp or Instagram to place your order or ask about availability. We provide island-wide delivery in Jamaica!</p>
+
+            <div class="contact-cards">
+                <a href="https://wa.me/18768447266" target="_blank" class="contact-card group">
+                    <div class="contact-icon wa-bg">📱</div>
+                    <h3>WhatsApp</h3>
+                    <p>+1 (876) 844-7266</p>
+                    <span class="click-to">Click to chat</span>
+                </a>
+                <a href="https://instagram.com" target="_blank" class="contact-card group">
+                    <div class="contact-icon ig-bg">📸</div>
+                    <h3>Instagram</h3>
+                    <p>DM for the full catalogue</p>
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-logo">
+            Monique <span class="italic-gold">Shop</span>
+        </div>
+        <p class="footer-desc">Authentic Bath & Body Works and More · Island-wide delivery in Jamaica · Scenting your home and life with the best.</p>
+
+        <ul class="footer-links">
+            <li><a href="#products">Products</a></li>
+            <li><a href="#gift-sets">Gift Sets</a></li>
+            <li><a href="#delivery">Delivery</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+
+        <div class="copyright">
+            © 2026 Monique Shop. All rights reserved.
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/18768447266" class="floating-wa mobile-only" title="Quick Order" target="_blank">
+        📱
+    </a>
+
+    <!-- Scripts -->
+    <script src="js/app.js"></script>
+</body>
+</html>
