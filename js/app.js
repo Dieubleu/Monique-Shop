@@ -2,298 +2,236 @@ const PRODUCTS = [
   {
     id: '1',
     name: 'Mahogany Teakwood Intense',
-    brand: 'White Barn · Bath & Body Works',
-    description: 'Intense Rich Mahogany · Dark Oak · Frosted Lavender',
+    brand: 'Bath & Body Works',
+    description: 'Rich mahogany, black teakwood, dark oak and frosted lavender',
     type: '3-Wick Candle',
     category: 'candle',
-    price: 3000,
-    badge: 'Popular',
-    badgeColor: 'gold',
-    gradient: 'linear-gradient(135deg,#1a1a1a,#2d2d2d)'
+    price: 3500,
+    gradient: 'linear-gradient(135deg, #2c2825, #4a4440)',
+    badge: 'Best Seller',
+    badgeColor: 'gold'
   },
   {
     id: '2',
     name: 'Strawberry Pound Cake',
-    brand: 'White Barn · Bath & Body Works',
-    description: 'Fresh Strawberries · Golden Shortcake · Whipped Cream',
+    brand: 'Bath & Body Works',
+    description: 'Fresh strawberries, golden shortcake and whipped cream',
     type: '3-Wick Candle',
     category: 'candle',
-    price: 3000,
-    gradient: 'linear-gradient(135deg,#e8b4c0,#f5d0d8)'
+    price: 3500,
+    gradient: 'linear-gradient(135deg, #f5c8d0, #e89098)',
+    badge: 'Limited',
+    badgeColor: 'primary'
   },
   {
     id: '3',
-    name: 'Rose',
+    name: 'Champagne Toast',
     brand: 'Bath & Body Works',
-    description: 'Exclusively fragranced soy wax blend candle',
-    type: '3-Wick Candle',
-    category: 'candle',
-    price: 3000,
-    gradient: 'linear-gradient(135deg,#f0c8c8,#e89898)'
+    description: 'Bubbly champagne, sparkling berries and juicy tangerine',
+    type: 'Fine Fragrance Mist',
+    category: 'mist',
+    price: 2500,
+    gradient: 'linear-gradient(135deg, #fce4ec, #f06292)'
   },
   {
     id: '4',
-    name: 'A Thousand Wishes',
+    name: 'Eucalyptus Mint',
     brand: 'Bath & Body Works',
-    description: 'Exclusively fragranced soy wax blend candle',
-    type: 'Single-Wick Candle',
-    category: 'candle',
-    price: 2000,
-    gradient: 'linear-gradient(135deg,#d8c0e8,#c0a0d8)'
+    description: 'Fresh eucalyptus, sweet spear mint and lemon zest',
+    type: 'Gentle Foaming Soap',
+    category: 'soap',
+    price: 1200,
+    gradient: 'linear-gradient(135deg, #e8f5e9, #81c784)'
   },
   {
     id: '5',
-    name: 'Strawberry Peach Sunset',
+    name: 'Japanese Cherry Blossom',
     brand: 'Bath & Body Works',
-    description: 'Exclusively fragranced soy wax blend candle',
-    type: '3-Wick Candle',
-    category: 'candle',
-    price: 3000,
-    gradient: 'linear-gradient(135deg,#f5e0d0,#e8c8b0)'
+    description: 'Japanese cherry blossom, Asian pear, fresh mimosa petals',
+    type: 'Body Lotion',
+    category: 'body',
+    price: 2200,
+    gradient: 'linear-gradient(135deg, #fff1f2, #fecaca)'
   },
   {
     id: '6',
-    name: 'Inspire Love',
-    brand: 'Aromatherapy · Bath & Body Works',
-    description: 'Rose + Vanilla · Exclusively fragranced soy wax blend',
-    type: 'Single-Wick Candle',
-    category: 'candle',
-    price: 2000,
-    gradient: 'linear-gradient(135deg,#e0c8e0,#d0b0d0)'
+    name: 'Ocean',
+    brand: 'Bath & Body Works',
+    description: 'Blue cypress, vetiver and coastal air',
+    type: 'Men\'s Collection Mist',
+    category: 'mist',
+    price: 2500,
+    gradient: 'linear-gradient(135deg, #e0f2f1, #4db6ac)'
   },
   {
     id: '7',
-    name: 'Platinum Candle',
-    brand: 'Platinum · Bath & Body Works',
-    description: 'Exclusively fragranced soy wax blend candle',
-    type: '3-Wick Candle',
-    category: 'candle',
-    price: 3000,
-    badge: 'Platinum',
-    badgeColor: 'platinum',
-    gradient: 'linear-gradient(135deg,#c8d8c8,#a8c0a8)'
+    name: 'Warm Vanilla Sugar',
+    brand: 'Bath & Body Works',
+    description: 'Intoxicating vanilla, white orchid, sparkling sugar',
+    type: 'Hand Sanitizer',
+    category: 'handsanitizer',
+    price: 450,
+    gradient: 'linear-gradient(135deg, #fffbeb, #fef3c7)'
   },
   {
     id: '8',
-    name: 'Platinum Fine Fragrance Mist',
-    brand: 'Platinum · Bath & Body Works',
-    description: '8 fl oz · Fine fragrance mist',
-    type: 'Body Mist',
-    category: 'mist',
-    price: 1800,
-    badge: 'New',
-    badgeColor: 'platinum',
-    gradient: 'linear-gradient(135deg,#c8c8e0,#a8a8d8)'
+    name: 'Midnight Blue Citrus',
+    brand: 'Bath & Body Works',
+    description: 'Juicy citrus, fresh spring water and sweet mango',
+    type: 'Car Fragrance Refill',
+    category: 'car',
+    price: 850,
+    gradient: 'linear-gradient(135deg, #eff6ff, #bfdbfe)'
   },
   {
     id: '9',
-    name: 'Gingham Fresh Mist',
+    name: 'Gingham',
     brand: 'Bath & Body Works',
-    description: '8 fl oz / 236 mL · Fine fragrance mist',
-    type: 'Body Mist',
+    description: 'Blue freesia, white peach, fresh clementine',
+    type: 'Mini Perfume Spray',
     category: 'mist',
-    price: 1800,
-    gradient: 'linear-gradient(135deg,#c8e8c0,#a0d098)'
+    price: 1500,
+    gradient: 'linear-gradient(135deg, #f0f9ff, #bae6fd)'
   },
   {
     id: '10',
-    name: 'Champagne Toast Mist',
+    name: 'Marshmallow Pumpkin Latte',
     brand: 'Bath & Body Works',
-    description: '8 fl oz / 236 mL · Fine fragrance mist for body & hair',
-    type: 'Body & Hair Mist',
-    category: 'mist',
-    price: 1800,
-    gradient: 'linear-gradient(135deg,#f5e8c0,#e0c888)'
+    description: 'Pumpkin latte, toasted marshmallows, creamy sandalwood',
+    type: 'Shower Gel',
+    category: 'body',
+    price: 2000,
+    gradient: 'linear-gradient(135deg, #fff7ed, #ffedd5)'
   },
   {
     id: '11',
-    name: 'Touch of Gold Mist',
+    name: 'Kitchen Lemon',
     brand: 'Bath & Body Works',
-    description: '8 fl oz / 236 mL · Fine fragrance mist',
-    type: 'Body Mist',
-    category: 'mist',
-    price: 1800,
-    gradient: 'linear-gradient(135deg,#e8e0c8,#d8c8a0)'
+    description: 'Zesty lemon, sparkling citrus and Italian bergamot',
+    type: 'Gentle Foaming Soap',
+    category: 'soap',
+    price: 1200,
+    gradient: 'linear-gradient(135deg, #fefce8, #fef08a)'
   },
   {
     id: '12',
-    name: "'Tis the Season Soap",
-    brand: 'Bath & Body Works',
-    description: '8 fl oz / 236 mL · Made without sulfates, parabens & dyes',
-    type: 'Hand Soap',
-    category: 'soap',
-    price: 1200,
-    gradient: 'linear-gradient(135deg,#f5c8c8,#e89898)'
-  },
-  {
-    id: '13',
-    name: "Mrs. Claus' Cocktail Soap",
-    brand: 'Bath & Body Works',
-    description: '8 fl oz / 236 mL · Made without sulfates, parabens & dyes',
-    type: 'Hand Soap',
-    category: 'soap',
-    price: 1200,
-    gradient: 'linear-gradient(135deg,#f5d0d8,#e8b0c0)'
-  },
-  {
-    id: '14',
-    name: 'Strawberry Pound Cake PocketBac',
-    brand: 'White Barn · Bath & Body Works',
-    description: '1 fl oz / 29 mL · Anti-bacterial hand gel',
-    type: 'PocketBac',
-    category: 'handsanitizer',
-    price: 500,
-    gradient: 'linear-gradient(135deg,#f5c0c8,#e89098)'
-  },
-  {
-    id: '15',
-    name: 'Fresh Rainfall PocketBac',
-    brand: 'Bath & Body Works',
-    description: '1 fl oz / 29 mL · Anti-bacterial hand gel',
-    type: 'PocketBac',
-    category: 'handsanitizer',
-    price: 500,
-    gradient: 'linear-gradient(135deg,#c0d8f0,#90b8e8)'
-  },
-  {
-    id: '16',
-    name: 'Pineapple Mango PocketBac',
-    brand: 'Bath & Body Works',
-    description: '1 fl oz / 29 mL · Anti-bacterial hand gel',
-    type: 'PocketBac',
-    category: 'handsanitizer',
-    price: 500,
-    gradient: 'linear-gradient(135deg,#f5e0c0,#e8c090)'
-  },
-  {
-    id: '19',
-    name: 'Tiki Beach Car Refill',
-    brand: 'White Barn · Bath & Body Works',
-    description: '0.2 fl oz / 6 mL · Fruity + Bright',
-    type: 'Car Fragrance',
-    category: 'car',
-    price: 1000,
-    gradient: 'linear-gradient(135deg,#c8e8e0,#98d0c8)'
-  },
-  {
-    id: '20',
-    name: 'Noir Car Refill',
-    brand: 'White Barn · Bath & Body Works',
-    description: '0.2 fl oz / 6 mL · Warm + Woody',
-    type: 'Car Fragrance',
-    category: 'car',
-    price: 1000,
-    gradient: 'linear-gradient(135deg,#1a1a2a,#2a2a3a)'
-  },
-  {
-    id: '22',
-    name: 'EOS Body Wash',
+    name: 'Strawberry Sorbet',
     brand: 'EOS',
-    description: 'Luxurious lather and long-lasting fragrance',
-    type: 'Body Wash',
-    category: 'body',
-    price: 2200,
-    gradient: 'linear-gradient(135deg,#f9d7e7,#f5c2d7)'
-  },
-  {
-    id: '23',
-    name: 'Cocoa Butter Body Lotion',
-    brand: 'Palmer\'s',
-    description: 'Deeply moisturizing for smooth, soft skin',
-    type: 'Body Lotion',
-    category: 'body',
-    price: 1800,
-    gradient: 'linear-gradient(135deg,#e6ccb2,#ddb892)'
-  },
-  {
-    id: '24',
-    name: 'Cocoa Butter Fade Cream',
-    brand: 'Palmer\'s',
-    description: 'Visibly reduces skin discoloration and marks',
-    type: 'Fade Cream',
-    category: 'body',
-    price: 1800,
-    gradient: 'linear-gradient(135deg,#f5ebe0,#d5bdaf)'
-  },
-  {
-    id: '25',
-    name: 'Cocoa Butter Moisturizer',
-    brand: 'Palmer\'s',
-    description: 'Rich moisturizing cream for daily hydration',
-    type: 'Moisturizer',
-    category: 'body',
-    price: 1800,
-    gradient: 'linear-gradient(135deg,#ede0d4,#e6ccb2)'
-  },
-  {
-    id: '26',
-    name: 'Dove Lotion',
-    brand: 'Dove',
-    description: 'Deeply nourishing for 24-hour softness',
-    type: 'Lotion',
-    category: 'body',
-    price: 1000,
-    gradient: 'linear-gradient(135deg,#ffffff,#f2f2f2)'
-  },
-  {
-    id: '27',
-    name: 'Dove Body Scrub',
-    brand: 'Dove',
-    description: 'Exfoliate and restore skin with crushed macadamia',
-    type: 'Body Scrub',
-    category: 'body',
-    price: 2000,
-    gradient: 'linear-gradient(135deg,#e3f2fd,#bbdefb)'
-  },
-  {
-    id: '28',
-    name: 'EOS Body Lotion',
-    brand: 'EOS',
-    description: 'Shea Better 24H moisture body lotion',
-    type: 'Body Lotion',
-    category: 'body',
-    price: 2200,
-    gradient: 'linear-gradient(135deg,#fce4ec,#f8bbd0)'
-  },
-  {
-    id: '29',
-    name: 'EOS Body Mist',
-    brand: 'EOS',
-    description: 'Refreshing and long-lasting scent',
-    type: 'Body Mist',
-    category: 'mist',
-    price: 3000,
-    gradient: 'linear-gradient(135deg,#f3e5f5,#e1bee7)'
-  },
-  {
-    id: '30',
-    name: 'EOS Super Balm',
-    brand: 'EOS',
-    description: 'Deep treatment for dry skin areas',
-    type: 'Super Balm',
-    category: 'body',
-    price: 1500,
-    gradient: 'linear-gradient(135deg,#fff3e0,#ffe0b2)'
-  },
-  {
-    id: '31',
-    name: 'Dove Body Wash',
-    brand: 'Dove',
-    description: 'Instant softness and lasting care',
-    type: 'Body Wash',
-    category: 'body',
-    price: 3000,
-    gradient: 'linear-gradient(135deg,#e8f5e9,#c8e6c9)'
-  },
-  {
-    id: '32',
-    name: 'EOS Lip Balm',
-    brand: 'EOS',
-    description: 'Organic and smooth lip hydration',
+    description: 'Smooth and hydrating lip balm with strawberry flavor',
     type: 'Lip Balm',
     category: 'lip',
     price: 1300,
-    gradient: 'linear-gradient(135deg,#fff8e1,#ffecb3)'
+    gradient: 'linear-gradient(135deg, #fff1f2, #fda4af)'
+  },
+  {
+    id: '13',
+    name: 'Purely Silk',
+    brand: 'Dove',
+    description: 'Silk-enriched body wash for luminous skin',
+    type: 'Body Wash',
+    category: 'body',
+    price: 3000,
+    gradient: 'linear-gradient(135deg, #fdf4ff, #fae8ff)'
+  },
+  {
+    id: '14',
+    name: 'Cocoa Butter',
+    brand: 'Vaseline',
+    description: 'Deep moisture jelly with pure cocoa butter',
+    type: 'Body Care',
+    category: 'body',
+    price: 1500,
+    gradient: 'linear-gradient(135deg, #fffbeb, #fde68a)'
+  },
+  {
+    id: '15',
+    name: 'Aloe Soothe',
+    brand: 'Vaseline',
+    description: 'Refreshing body lotion with 100% pure aloe vera extract',
+    type: 'Body Lotion',
+    category: 'body',
+    price: 2200,
+    gradient: 'linear-gradient(135deg, #f0fdf4, #dcfce7)'
+  },
+  {
+    id: '16',
+    name: 'Black Cherry Merlot',
+    brand: 'Bath & Body Works',
+    description: 'Dark cherry, black raspberry and sumptuous merlot',
+    type: 'Single Wick Candle',
+    category: 'candle',
+    price: 2200,
+    gradient: 'linear-gradient(135deg, #4c0519, #881337)'
+  },
+  {
+    id: '17',
+    name: 'Cactus Blossom',
+    brand: 'Bath & Body Works',
+    description: 'Cactus flower petal, sun-kissed coconut and vanilla',
+    type: 'Hand Sanitizer',
+    category: 'handsanitizer',
+    price: 450,
+    gradient: 'linear-gradient(135deg, #fdf2f8, #fbcfe8)'
+  },
+  {
+    id: '18',
+    name: 'Stress Relief',
+    brand: 'Bath & Body Works',
+    description: 'Eucalyptus and Spearmint essential oils',
+    type: 'Pillow Mist',
+    category: 'mist',
+    price: 2800,
+    gradient: 'linear-gradient(135deg, #ecfdf5, #d1fae5)'
+  },
+  {
+    id: '19',
+    name: 'Vanilla Bean Noel',
+    brand: 'Bath & Body Works',
+    description: 'Fresh vanilla bean, warm caramel and sugar cookies',
+    type: 'PocketBac',
+    category: 'handsanitizer',
+    price: 450,
+    gradient: 'linear-gradient(135deg, #f0fdf4, #bbf7d0)'
+  },
+  {
+    id: '20',
+    name: 'Rose Water & Ivy',
+    brand: 'Bath & Body Works',
+    description: 'Soft rose petals, rain-kissed ivy and spring musk',
+    type: 'Car Fragrance',
+    category: 'car',
+    price: 850,
+    gradient: 'linear-gradient(135deg, #fff1f2, #ffe4e6)'
+  },
+  {
+    id: '21',
+    name: 'Fluffy White Clouds',
+    brand: 'Dove',
+    description: 'Gentle and light body lotion for daily use',
+    type: 'Body Lotion',
+    category: 'body',
+    price: 1200,
+    gradient: 'linear-gradient(135deg, #f8fafc, #f1f5f9)'
+  },
+  {
+    id: '22',
+    name: 'Daily Moisture',
+    brand: 'Dove',
+    description: 'Intense hydration for dry skin',
+    type: 'Shampoo',
+    category: 'body',
+    price: 2500,
+    gradient: 'linear-gradient(135deg, #f0f9ff, #e0f2fe)'
+  },
+  {
+    id: '23',
+    name: 'Shea Butter',
+    brand: 'Palmer\'s',
+    description: 'Raw natural shea butter for smooth, soft skin',
+    type: 'Body Lotion',
+    category: 'body',
+    price: 1800,
+    gradient: 'linear-gradient(135deg, #fef3c7, #fde68a)'
   }
 ];
 
@@ -316,14 +254,14 @@ const DELIVERY_AREAS = [
   'Portmore',
   'Spanish Town',
   'Bog Walk',
-  'Linstead'
+  'Linstead',
+  'Kingston',
+  'St. Andrew'
 ];
 
 document.addEventListener('DOMContentLoaded', () => {
     // --- State ---
     let activeCategory = 'all';
-    let lastFilterTime = 0;
-    const DEBOUNCE_MS = 300;
 
     // --- Elements ---
     const productGrid = document.getElementById('product-grid');
@@ -332,6 +270,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const categoryFilters = document.getElementById('category-filters');
     const mobileMenuToggle = document.querySelector('.mobile-menu-toggle');
     const navLinks = document.getElementById('nav-links');
+    const navbar = document.getElementById('navbar');
 
     // --- Rendering Functions ---
     function renderProducts(category = 'all') {
@@ -339,70 +278,28 @@ document.addEventListener('DOMContentLoaded', () => {
             ? PRODUCTS
             : PRODUCTS.filter(p => p.category === category);
 
-        productGrid.textContent = '';
+        productGrid.innerHTML = '';
 
-        filtered.forEach(p => {
+        filtered.forEach((p, index) => {
             const card = document.createElement('div');
             card.className = 'product-card reveal';
+            card.style.transitionDelay = `${index * 80}ms`;
 
-            const imgDiv = document.createElement('div');
-            imgDiv.className = 'product-image';
-            imgDiv.style.background = p.gradient;
-
-            if (p.badge) {
-                const badge = document.createElement('span');
-                const badgeClass = p.badgeColor === 'gold' ? 'badge-gold' : 'badge-primary';
-                badge.className = 'badge ' + badgeClass;
-                badge.textContent = p.badge;
-                imgDiv.appendChild(badge);
-            }
-
-            const nameBg = document.createElement('span');
-            nameBg.className = 'product-name-bg';
-            nameBg.textContent = p.name;
-            imgDiv.appendChild(nameBg);
-
-            const price = document.createElement('div');
-            price.className = 'price-tag';
-            price.textContent = '$' + p.price.toLocaleString();
-            imgDiv.appendChild(price);
-
-            const info = document.createElement('div');
-            info.className = 'product-info';
-
-            const brand = document.createElement('div');
-            brand.className = 'brand';
-            brand.textContent = p.brand;
-            info.appendChild(brand);
-
-            const h3 = document.createElement('h3');
-            h3.textContent = p.name;
-            info.appendChild(h3);
-
-            const desc = document.createElement('p');
-            desc.textContent = p.description;
-            info.appendChild(desc);
-
-            const footer = document.createElement('div');
-            footer.className = 'product-footer';
-
-            const type = document.createElement('span');
-            type.className = 'type-tag';
-            type.textContent = p.type;
-            footer.appendChild(type);
-
-            const link = document.createElement('a');
-            link.href = '#contact';
-            link.className = 'enquire-link';
-            link.textContent = 'Enquire ';
-            const arrow = document.createElement('span');
-            arrow.textContent = '→';
-            link.appendChild(arrow);
-            footer.appendChild(link);
-
-            info.appendChild(footer);
-            card.appendChild(imgDiv);
-            card.appendChild(info);
+            card.innerHTML = `
+                <div class="swatch-area" style="background: ${p.gradient}">
+                    <div class="card-badges">
+                        ${p.badge ? `<span class="badge-pill ${p.badgeColor === 'gold' ? 'badge-gold' : 'badge-rose'}">${p.badge}</span>` : ''}
+                        <span class="badge-pill badge-rose">${p.type}</span>
+                    </div>
+                    <div class="price-pill">$${p.price.toLocaleString()}</div>
+                </div>
+                <div class="product-details">
+                    <div class="brand-name">${p.brand}</div>
+                    <h3 class="product-title">${p.name}</h3>
+                    <p class="product-desc">${p.description}</p>
+                    <a href="#contact" class="enquire-btn">Enquire Now</a>
+                </div>
+            `;
             productGrid.appendChild(card);
         });
 
@@ -410,81 +307,54 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function renderGiftSets() {
-        giftGrid.textContent = '';
+        giftGrid.innerHTML = '';
         GIFT_SETS.forEach(set => {
             const card = document.createElement('div');
             card.className = 'gift-card reveal';
-
-            const imgDiv = document.createElement('div');
-            imgDiv.className = 'gift-image';
-            imgDiv.style.background = set.gradient;
-
-            const info = document.createElement('div');
-            info.className = 'gift-info';
-
-            const tag = document.createElement('span');
-            tag.className = 'gift-tag';
-            tag.textContent = set.tag;
-            info.appendChild(tag);
-
-            const h3 = document.createElement('h3');
-            h3.textContent = set.name;
-            info.appendChild(h3);
-
-            const p = document.createElement('p');
-            p.textContent = set.items;
-            info.appendChild(p);
-
-            const link = document.createElement('a');
-            link.href = '#contact';
-            link.className = 'gift-link';
-            link.textContent = 'Enquire about this set ';
-            const arrow = document.createElement('span');
-            arrow.textContent = '→';
-            link.appendChild(arrow);
-            info.appendChild(link);
-
-            card.appendChild(imgDiv);
-            card.appendChild(info);
+            card.innerHTML = `
+                <div class="gift-swatch" style="background: ${set.gradient}"></div>
+                <div class="gift-content">
+                    <span class="gift-tag">${set.tag}</span>
+                    <h3 class="gift-title">${set.name}</h3>
+                    <p class="gift-items">${set.items}</p>
+                    <a href="#contact" class="shop-now">Shop Now</a>
+                </div>
+            `;
             giftGrid.appendChild(card);
         });
     }
 
     function renderDeliveryAreas() {
-        deliveryAreasContainer.textContent = '';
+        deliveryAreasContainer.innerHTML = '';
         DELIVERY_AREAS.forEach(area => {
-            const item = document.createElement('div');
-            item.className = 'area-item';
-
-            const dot = document.createElement('div');
-            dot.className = 'dot';
-            item.appendChild(dot);
-
-            const span = document.createElement('span');
-            span.textContent = area;
-            item.appendChild(span);
-
-            deliveryAreasContainer.appendChild(item);
+            const pill = document.createElement('div');
+            pill.className = 'area-pill';
+            pill.textContent = area;
+            deliveryAreasContainer.appendChild(pill);
         });
     }
 
     // --- Interactions ---
 
-    // Category Filtering with Debounce
+    // Nav Scroll Effect
+    window.addEventListener('scroll', () => {
+        if (window.scrollY > 20) {
+            navbar.classList.add('scrolled');
+        } else {
+            navbar.classList.remove('scrolled');
+        }
+    });
+
+    // Category Filtering
     categoryFilters.addEventListener('click', (e) => {
         const btn = e.target.closest('.filter-btn');
         if (!btn) return;
-
-        const now = Date.now();
-        if (now - lastFilterTime < DEBOUNCE_MS) return;
-        lastFilterTime = now;
 
         const category = btn.dataset.category;
         if (category === activeCategory) return;
 
         activeCategory = category;
 
-        // Update UI
         document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
 
@@ -498,24 +368,22 @@ document.addEventListener('DOMContentLoaded', () => {
         navLinks.classList.toggle('active');
     });
 
-    // Close menu on link click
-    navLinks.addEventListener('click', (e) => {
-        if (e.target.tagName === 'A') {
-            mobileMenuToggle.setAttribute('aria-expanded', 'false');
-            navLinks.classList.remove('active');
-        }
-    });
-
-    // Intersection Observer for Scroll Reveal
+    // Intersection Observer for Scroll Reveal & Stats
     function observeElements() {
         const observerOptions = {
-            threshold: 0.1
+            threshold: 0.15
         };
 
         const observer = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
-                    entry.target.classList.add('active');
+                    entry.target.classList.add('is-visible');
+
+                    // If it's the stats container, trigger bar animations
+                    if (entry.target.classList.contains('why-stats')) {
+                        animateStats(entry.target);
+                    }
+
                     observer.unobserve(entry.target);
                 }
             });
@@ -523,6 +391,36 @@ document.addEventListener('DOMContentLoaded', () => {
 
         document.querySelectorAll('.reveal').forEach(el => {
             observer.observe(el);
+        });
+
+        const whyStats = document.querySelector('.why-stats');
+        if (whyStats) observer.observe(whyStats);
+    }
+
+    function animateStats(container) {
+        const items = container.querySelectorAll('.stat-item');
+        items.forEach(item => {
+            const target = parseInt(item.dataset.target);
+            const fill = item.querySelector('.bar-fill');
+            const valueSpan = item.querySelector('.stat-value');
+
+            // Fill bar
+            fill.style.width = `${target}%`;
+
+            // Count up number
+            let current = 0;
+            const duration = 1500;
+            const step = target / (duration / 16);
+
+            const counter = setInterval(() => {
+                current += step;
+                if (current >= target) {
+                    valueSpan.textContent = `${target}%`;
+                    clearInterval(counter);
+                } else {
+                    valueSpan.textContent = `${Math.floor(current)}%`;
+                }
+            }, 16);
         });
     }
 
