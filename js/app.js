@@ -332,14 +332,50 @@ document.addEventListener('DOMContentLoaded', () => {
     const categoryFilters = document.getElementById('category-filters');
     const mobileMenuToggle = document.querySelector('.mobile-menu-toggle');
     const navLinks = document.getElementById('nav-links');
+    const searchInput = document.getElementById('product-search');
+    const searchClear = document.getElementById('search-clear');
+    const emptyState = document.getElementById('empty-state');
+    const productCount = document.getElementById('product-count');
+    const resetFiltersBtn = document.getElementById('reset-filters-btn');
+    const backToTop = document.getElementById('back-to-top');
+
+    // --- Skeleton Loading ---
+    function showSkeletons(count = 6) {
+        productGrid.textContent = '';
+        for (let i = 0; i < count; i++) {
+            const card = document.createElement('div');
+            card.className = 'skeleton-card';
+            card.innerHTML = '<div class="skeleton-image"></div><div class="skeleton-body"><div class="skeleton-line w-60"></div><div class="skeleton-line h-lg w-80"></div><div class="skeleton-line w-full h-sm"></div><div class="skeleton-line w-40 h-sm"></div></div>';
+            productGrid.appendChild(card);
+        }
+    }
 
     // --- Rendering Functions ---
-    function renderProducts(category = 'all') {
-        const filtered = category === 'all'
+    function renderProducts(category = 'all', query = '') {
+        let filtered = category === 'all'
             ? PRODUCTS
             : PRODUCTS.filter(p => p.category === category);
 
+        if (query) {
+            const q = query.toLowerCase();
+            filtered = filtered.filter(p =>
+                p.name.toLowerCase().includes(q) ||
+                p.brand.toLowerCase().includes(q) ||
+                p.type.toLowerCase().includes(q) ||
+                p.description.toLowerCase().includes(q)
+            );
+        }
+
         productGrid.textContent = '';
+
+        if (filtered.length === 0) {
+            productCount.textContent = '';
+            emptyState.style.display = 'block';
+            return;
+        }
+
+        emptyState.style.display = 'none';
+        productCount.textContent = 'Showing ' + filtered.length + ' product' + (filtered.length !== 1 ? 's' : '');
 
         filtered.forEach(p => {
             const card = document.createElement('div');
@@ -488,7 +524,55 @@ document.addEventListener('DOMContentLoaded', () => {
         document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
 
-        renderProducts(category);
+        showSkeletons();
+        setTimeout(() => renderProducts(category, searchInput.value.trim()), 200);
+    });
+
+    // Search with Debounce
+    let searchTimeout;
+    searchInput.addEventListener('input', () => {
+        const query = searchInput.value.trim();
+        searchClear.style.display = query ? 'flex' : 'none';
+
+        clearTimeout(searchTimeout);
+        searchTimeout = setTimeout(() => {
+            showSkeletons();
+            setTimeout(() => renderProducts(activeCategory, query), 200);
+        }, DEBOUNCE_MS);
+    });
+
+    // Clear Search
+    searchClear.addEventListener('click', () => {
+        searchInput.value = '';
+        searchClear.style.display = 'none';
+        searchInput.focus();
+        showSkeletons();
+        setTimeout(() => renderProducts(activeCategory, ''), 200);
+    });
+
+    // Reset Filters from Empty State
+    resetFiltersBtn.addEventListener('click', () => {
+        activeCategory = 'all';
+        searchInput.value = '';
+        searchClear.style.display = 'none';
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        const allBtn = document.querySelector('.filter-btn[data-category="all"]');
+        if (allBtn) allBtn.classList.add('active');
+        showSkeletons();
+        setTimeout(() => renderProducts('all', ''), 200);
+    });
+
+    // Back to Top
+    window.addEventListener('scroll', () => {
+        if (window.scrollY > 600) {
+            backToTop.classList.add('visible');
+        } else {
+            backToTop.classList.remove('visible');
+        }
+    });
+
+    backToTop.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
     });
 
     // Mobile Menu Toggle
@@ -527,7 +611,10 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // --- Initial Render ---
-    renderProducts();
-    renderGiftSets();
-    renderDeliveryAreas();
+    showSkeletons();
+    setTimeout(() => {
+        renderProducts();
+        renderGiftSets();
+        renderDeliveryAreas();
+    }, 300);
 });
